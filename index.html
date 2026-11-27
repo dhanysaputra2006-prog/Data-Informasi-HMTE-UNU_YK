@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HMTE UNU Yogyakarta</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET DAN DASAR
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --navy: #061426;
+    --blue: #0879e8;
+    --cyan: #00c8ff;
+    --white: #ffffff;
+    --gray: #a5b6ca;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--navy);
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background:
+    radial-gradient(circle at 15% 20%, #0879e833, transparent 35%),
+    radial-gradient(circle at 85% 70%, #00c8ff22, transparent 35%),
+    #061426;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    padding: 15px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #061426ee;
+    border-bottom: 1px solid #ffffff20;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+
+    background: white;
+    padding: 3px;
+    border-radius: 8px;
+}
+
+.separator {
+    width: 2px;
+    height: 55px;
+    background: var(--cyan);
+}
+
+.brand-info h2 {
+    color: var(--cyan);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-info p {
+    color: white;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* MENU NAVIGASI */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.nav-menu a:hover {
+    color: var(--cyan);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 550px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 65px 8%;
+    gap: 30px;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+    linear-gradient(90deg, #061426 20%, #061426dd 55%, #06142655),
+    radial-gradient(circle at 80% 50%, #0879e866, transparent 45%);
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: inline-block;
+
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+
+    padding: 8px 18px;
+    border-radius: 30px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero h3 {
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+.hero p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+/* TOMBOL */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #0879e8, #00c8ff);
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid var(--cyan);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 25px #00c8ff55;
+}
+
+/* =========================
+   LOGO HMTE KANAN
+========================= */
+
+.hero-visual {
+    width: 380px;
+    height: 380px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* BACKGROUND PUTIH BULAT */
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    /* GARIS TEPI CYAN */
+    border: 5px solid #00c8ff;
+
+    /* EFEK CAHAYA */
+    box-shadow:
+        0 0 25px #00c8ff55,
+        0 0 60px #0879e855;
+
+    flex-shrink: 0;
+
+    animation: float 4s ease-in-out infinite;
+}
+
+/* GAMBAR LOGO HMTE */
+
+.hero-visual img {
+    width: 88%;
+    height: 88%;
+
+    object-fit: contain;
+
+    background: transparent;
+    padding: 5px;
+
+    border: none;
+    border-radius: 50%;
+}
+
+/* ANIMASI */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* =========================
+   INFORMASI KAMPUS
+========================= */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.section-title small {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    font-size: 26px;
+    margin-top: 5px;
+}
+
+.section-title p {
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* GRID INFORMASI */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* KARTU INFORMASI */
+
+.info-card {
+    background: linear-gradient(145deg, #142c49, #0b1c31);
+
+    border: 1px solid #ffffff18;
+    border-radius: 18px;
+
+    padding: 25px;
+
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+    box-shadow: 0 10px 30px #00c8ff18;
+}
+
+.info-icon {
+    width: 48px;
+    height: 48px;
+
+    background: linear-gradient(135deg, #0879e8, #00c8ff);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 13px;
+    font-size: 23px;
+
+    margin-bottom: 18px;
+}
+
+.info-card label {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.info-card h3 {
+    font-size: 16px;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+.info-card p {
+    color: var(--gray);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* WEBSITE KAMPUS */
+
+.website-link {
+    margin-top: 20px;
+    padding: 18px 22px;
+
+    background: #102944;
+    border: 1px solid #00c8ff44;
+    border-radius: 13px;
+
+    text-align: center;
+}
+
+.website-link a {
+    color: var(--cyan);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* =========================
+   PROFIL HMTE
+========================= */
+
+.profile-section {
+    margin-top: 40px;
+    padding: 30px;
+
+    background: linear-gradient(145deg, #102944, #0a1b30);
+
+    border: 1px solid #00c8ff33;
+    border-radius: 20px;
+}
+
+.profile-section h2 {
+    color: var(--cyan);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.profile-section p {
+    color: #c2d1e0;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* =========================
+   DATA PENGURUS
+========================= */
+
+.management {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.management h2 {
+    font-size: 25px;
+}
+
+.management p {
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.management-card {
+    margin-top: 25px;
+    padding: 30px;
+
+    border: 1px dashed #00c8ff66;
+    border-radius: 18px;
+
+    background: #10294455;
+}
+
+.management-card h3 {
+    color: var(--cyan);
+    font-size: 18px;
+}
+
+.management-card p {
+    line-height: 1.8;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 50px;
+    padding: 35px 6%;
+
+    background: #030d19;
+    border-top: 1px solid #ffffff20;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+
+    background: white;
+    border-radius: 5px;
+    padding: 3px;
+}
+
+.footer-brand h3 {
+    color: var(--cyan);
+    font-size: 17px;
+}
+
+.footer-brand p {
+    color: var(--gray);
+    font-size: 10px;
+}
+
+.footer-copy {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media(max-width: 1000px) {
+
+    .hero {
+        padding: 55px 5%;
+        gap: 20px;
+    }
+
+    .hero-visual {
+        width: 300px;
+        height: 300px;
+    }
+
+    .hero-visual img {
+        width: 88%;
+        height: 88%;
+    }
+
+}
+
+/* =========================
+   RESPONSIVE HP
+========================= */
+
+@media(max-width: 850px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-menu {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 6%;
+    }
+
+    .hero-visual {
+        width: 280px;
+        height: 280px;
+    }
+
+    .hero-visual img {
+        width: 88%;
+        height: 88%;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+}
+
+/* =========================
+   RESPONSIVE HP KECIL
+========================= */
+
+@media(max-width: 550px) {
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brand img {
+        width: 43px;
+        height: 43px;
+    }
+
+    .brand-info h2 {
+        font-size: 20px;
+    }
+
+    .brand-info p {
+        font-size: 7px;
+    }
+
+    .separator {
+        height: 43px;
+    }
+
+    .nav-menu a {
+        font-size: 10px;
+    }
+
+    .hero-visual {
+        width: 240px;
+        height: 240px;
+    }
+
+    .hero-visual img {
+        width: 88%;
+        height: 88%;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 21px;
+    }
+
+    .hero h3 {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="brand">
+
+        <img src="images/logo-hmte.png"
+        alt="Logo HMTE">
+
+        <div class="separator"></div>
+
+        <img src="images/logo-unu.png"
+        alt="Logo UNU Yogyakarta">
+
+        <div class="brand-info">
+
+            <h2>HMTE</h2>
+
+            <p>UNIVERSITAS NAHDLATUL ULAMA</p>
+
+            <p>YOGYAKARTA</p>
+
+        </div>
+
+    </div>
+
+    <nav class="nav-menu">
+
+        <a href="#beranda">Beranda</a>
+        <a href="#profil">Profil</a>
+        <a href="#pengurus">Pengurus</a>
+        <a href="#informasi">Informasi</a>
+        <a href="#kontak">Kontak</a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section class="hero" id="beranda">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            HIMPUNAN MAHASISWA
+        </div>
+
+        <h1>
+            TEKNIK<br>
+            <span>ELEKTRO</span>
+        </h1>
+
+        <h3>
+            UNIVERSITAS NAHDLATUL ULAMA YOGYAKARTA
+        </h3>
+
+        <p>
+            Bersinergi, Berinovasi, dan Berkarya.
+            <br>
+            Satukan Langkah, Wujudkan Karya Terbaik
+            untuk Masa Depan.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#profil" class="btn btn-primary">
+                Tentang HMTE
+            </a>
+
+            <a href="#informasi" class="btn btn-outline">
+                Informasi Kampus
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- LOGO HMTE KANAN -->
+
+    <div class="hero-visual">
+
+        <img
+        src="images/logo-hmte.png"
+        alt="Logo HMTE UNU Yogyakarta">
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     INFORMASI KAMPUS
+========================= -->
+
+<section class="container" id="informasi">
+
+    <div class="section-title">
+
+        <small>IDENTITAS PERGURUAN TINGGI</small>
+
+        <h2>Informasi Data Kampus</h2>
+
+        <p>
+            Mengenal lebih dekat identitas kampus
+            Universitas Nahdlatul Ulama Yogyakarta.
+        </p>
+
+    </div>
+
+    <div class="info-grid">
+
+        <!-- NAMA KAMPUS -->
+
+        <div class="info-card">
+
+            <div class="info-icon">🏛️</div>
+
+            <label>NAMA PERGURUAN TINGGI</label>
+
+            <h3>
+                Universitas Nahdlatul Ulama Yogyakarta
+            </h3>
+
+            <p>UNU Yogyakarta</p>
+
+        </div>
+
+        <!-- ALAMAT KAMPUS -->
+
+        <div class="info-card">
+
+            <div class="info-icon">📍</div>
+
+            <label>ALAMAT KAMPUS</label>
+
+            <h3>
+                Jl. Ringroad Barat, Dowangan,
+                Banyuraden, Kec. Gamping,
+                Kabupaten Sleman,
+                Daerah Istimewa Yogyakarta 55293
+            </h3>
+
+        </div>
+
+        <!-- FAKULTAS -->
+
+        <div class="info-card">
+
+            <div class="info-icon">🎓</div>
+
+            <label>FAKULTAS</label>
+
+            <h3>
+                Fakultas Teknologi Informasi
+            </h3>
+
+        </div>
+
+        <!-- PROGRAM STUDI -->
+
+        <div class="info-card">
+
+            <div class="info-icon">⚡</div>
+
+            <label>PROGRAM STUDI</label>
+
+            <h3>
+                Teknik Elektro
+            </h3>
+
+        </div>
+
+    </div>
+
+    <div class="website-link">
+
+        Website Resmi Kampus :
+
+        <a href="https://unu-jogja.ac.id/"
+        target="_blank" rel="noopener noreferrer">
+
+            www.unu-jogja.ac.id ↗
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROFIL HMTE
+========================= -->
+
+<section class="container" id="profil">
+
+    <div class="profile-section">
+
+        <h2>Tentang HMTE</h2>
+
+        <p>
+            Himpunan Mahasiswa Teknik Elektro (HMTE)
+            merupakan organisasi mahasiswa di lingkungan
+            Program Studi Teknik Elektro Universitas
+            Nahdlatul Ulama Yogyakarta.
+
+            HMTE menjadi wadah bagi mahasiswa untuk
+            mengembangkan potensi, kreativitas,
+            kemampuan kepemimpinan, serta membangun
+            solidaritas dan kebersamaan antar mahasiswa
+            Teknik Elektro.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     DATA PENGURUS
+========================= -->
+
+<section class="container" id="pengurus">
+
+    <div class="management">
+
+        <h2>Data Pengurus HMTE</h2>
+
+        <p>
+            Informasi kepengurusan HMTE
+            UNU Yogyakarta.
+        </p>
+
+        <div class="management-card">
+
+            <h3>Pengurus HMTE 2026/2027</h3>
+
+            <p>
+                No. 081288867914, Gmail. hmte.unuyogyakarta@gmail.com
+            </p>
+
+            <p>
+                <strong>DATABASE PENGURUS</strong>
+                <br>
+                Segera Hadir
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer id="kontak">
+
+    <div class="footer-brand">
+
+        <img
+        src="images/logo-hmte.png"
+        alt="Logo HMTE">
+
+        <div>
+
+            <h3>HMTE UNU YOGYAKARTA</h3>
+
+            <p>
+                Himpunan Mahasiswa Teknik Elektro
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-copy">
+
+        © 2026 HMTE UNU Yogyakarta.
+        All Rights Reserved.
+
+        <br>
+
+        Bersinergi, Berinovasi, dan Berkarya.
+
+    </div>
+
+</footer>
+
+</body>
+</html>
